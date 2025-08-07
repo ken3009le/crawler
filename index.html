@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🧿 Web Crawler Proxy</title>
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      color: #0f0;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      padding: 10px;
+      background: #111;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    input {
+      flex: 1;
+      padding: 8px;
+      background: #222;
+      color: #0f0;
+      border: 1px solid #0f0;
+    }
+
+    button {
+      padding: 8px 16px;
+      background: #0f0;
+      color: #000;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <input type="text" id="url" placeholder="Nhập URL cần hiển thị, ví dụ: http://target.com" />
+    <button onclick="load()">GO</button>
+  </header>
+
+  <iframe id="viewer" src=""></iframe>
+
+  <script>
+    function load() {
+      const userUrl = document.getElementById("url").value.trim();
+      if (!userUrl.startsWith("http")) {
+        alert("URL phải bắt đầu bằng http:// hoặc https://");
+        return;
+      }
+
+      const proxy = "http://localhost:9999/fetch?url=";
+      const finalUrl = proxy + encodeURIComponent(userUrl);
+      document.getElementById("viewer").src = finalUrl;
+    }
+  </script>
+</body>
+</html>
